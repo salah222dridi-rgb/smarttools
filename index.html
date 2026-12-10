@@ -4,37 +4,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Free online tools for counting words, analyzing text and generating secure passwords.">
+<meta name="description" content="Free online tools to analyze text, generate secure passwords and compress images.">
 <title>SmartTools - Free Online Tools</title>
 
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #0b1120;
   color: #f8fafc;
 }
+
 header {
   padding: 24px 16px;
   background: #111c31;
   text-align: center;
   border-bottom: 1px solid #263752;
 }
+
 header h1 {
   color: #42d9ff;
   margin: 0;
   font-size: 30px;
 }
-header p { color: #aab8cc; }
+
+header p, .intro p, .muted, small {
+  color: #aab8cc;
+}
+
 main {
   max-width: 850px;
   margin: auto;
   padding: 22px 15px;
 }
-.intro { text-align: center; margin: 25px 0; }
+
+.intro {
+  text-align: center;
+  margin: 25px 0;
+}
+
 .intro h2 { font-size: 27px; }
-.intro p { color: #aab8cc; }
+
 .card {
   background: #17243a;
   border: 1px solid #2b3e5b;
@@ -42,8 +54,10 @@ main {
   padding: 20px;
   margin: 20px 0;
 }
+
 .card h2 { color: #42d9ff; }
-textarea, input {
+
+textarea, input, select {
   width: 100%;
   padding: 14px;
   border: 1px solid #526681;
@@ -52,26 +66,35 @@ textarea, input {
   background: #f8fafc;
   color: #111827;
 }
-textarea { min-height: 150px; resize: vertical; }
+
+textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
 .stats {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 10px;
   margin-top: 15px;
 }
+
 .stat {
   background: #223550;
   padding: 14px;
   border-radius: 10px;
   text-align: center;
 }
+
 .stat strong {
   display: block;
   color: #42d9ff;
   font-size: 22px;
   margin-bottom: 5px;
 }
-button {
+
+button, .download {
+  display: inline-block;
   border: 0;
   border-radius: 9px;
   padding: 12px 16px;
@@ -80,8 +103,12 @@ button {
   color: #081525;
   font-weight: bold;
   font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
 }
+
 button:active { opacity: .7; }
+
 .password {
   overflow-wrap: anywhere;
   background: #0b1120;
@@ -91,7 +118,25 @@ button:active { opacity: .7; }
   color: #42d9ff;
   font-size: 18px;
 }
-small, .muted { color: #aab8cc; }
+
+.image-preview {
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  background: #0b1120;
+  border-radius: 10px;
+  margin-top: 12px;
+  display: none;
+}
+
+.info {
+  background: #223550;
+  padding: 13px;
+  border-radius: 10px;
+  margin-top: 12px;
+  line-height: 1.7;
+}
+
 footer {
   text-align: center;
   padding: 25px;
@@ -114,6 +159,7 @@ footer {
   <p>Useful tools to make your daily work easier.</p>
 </section>
 
+<!-- TEXT ANALYZER -->
 <section class="card">
   <h2>Text Analyzer</h2>
   <p class="muted">Count words, characters and reading time.</p>
@@ -145,6 +191,7 @@ footer {
   <button onclick="clearText()">Clear</button>
 </section>
 
+<!-- PASSWORD GENERATOR -->
 <section class="card">
   <h2>Password Generator</h2>
   <p class="muted">Generate a random password on your device.</p>
@@ -161,6 +208,53 @@ footer {
   <p id="message" class="muted"></p>
 </section>
 
+<!-- IMAGE COMPRESSOR -->
+<section class="card">
+  <h2>Image Compressor</h2>
+  <p class="muted">
+    Compress your images and reduce their file size directly in your browser.
+  </p>
+
+  <label for="imageFile">Choose an image</label>
+  <input type="file" id="imageFile" accept="image/jpeg,image/png,image/webp">
+
+  <img id="originalPreview" class="image-preview" alt="Original image preview">
+
+  <div style="margin-top:15px;">
+    <label for="quality">Image quality</label>
+    <input type="range" id="quality" min="10" max="100" value="75">
+    <p class="muted">Quality: <strong id="qualityValue">75%</strong></p>
+  </div>
+
+  <div style="margin-top:15px;">
+    <label for="format">Output format</label>
+    <select id="format">
+      <option value="image/webp">WebP (recommended)</option>
+      <option value="image/jpeg">JPEG</option>
+    </select>
+  </div>
+
+  <button id="compressBtn" onclick="compressImage()">
+    Compress Image
+  </button>
+
+  <p id="imageMessage" class="muted"></p>
+
+  <div id="resultBox" style="display:none;">
+    <img id="compressedPreview" class="image-preview" alt="Compressed image preview">
+
+    <div class="info">
+      <div>Original size: <strong id="originalSize"></strong></div>
+      <div>Compressed size: <strong id="compressedSize"></strong></div>
+      <div>Space saved: <strong id="savedSize"></strong></div>
+    </div>
+
+    <a id="downloadImage" class="download" download="smarttools-compressed.webp">
+      Download Compressed Image
+    </a>
+  </div>
+</section>
+
 </main>
 
 <footer>
@@ -168,6 +262,8 @@ footer {
 </footer>
 
 <script>
+// TEXT ANALYZER
+
 const text = document.getElementById("text");
 
 function updateStats() {
@@ -195,6 +291,7 @@ function changeCase(type) {
 
 async function copyText() {
   if (!text.value) return;
+
   try {
     await navigator.clipboard.writeText(text.value);
     alert("Text copied!");
@@ -209,6 +306,8 @@ function clearText() {
   text.value = "";
   updateStats();
 }
+
+// PASSWORD GENERATOR
 
 function generatePassword() {
   const length = Number(document.getElementById("length").value);
@@ -226,6 +325,7 @@ function generatePassword() {
   crypto.getRandomValues(random);
 
   let result = "";
+
   for (let i = 0; i < length; i++) {
     result += chars[random[i] % chars.length];
   }
@@ -247,7 +347,171 @@ async function copyPassword() {
       "Please select and copy the password manually.";
   }
 }
+
+// IMAGE COMPRESSOR
+
+const imageFile = document.getElementById("imageFile");
+const quality = document.getElementById("quality");
+
+let selectedImage = null;
+let compressedUrl = null;
+
+quality.addEventListener("input", function() {
+  document.getElementById("qualityValue").textContent =
+    quality.value + "%";
+});
+
+imageFile.addEventListener("change", function() {
+  const file = this.files[0];
+
+  selectedImage = null;
+
+  if (compressedUrl) {
+    URL.revokeObjectURL(compressedUrl);
+    compressedUrl = null;
+  }
+
+  document.getElementById("resultBox").style.display = "none";
+  document.getElementById("imageMessage").textContent = "";
+
+  const preview = document.getElementById("originalPreview");
+  preview.style.display = "none";
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    document.getElementById("imageMessage").textContent =
+      "Please choose a valid image.";
+    return;
+  }
+
+  if (file.size > 20 * 1024 * 1024) {
+    document.getElementById("imageMessage").textContent =
+      "Image is too large. Please choose an image under 20 MB.";
+    this.value = "";
+    return;
+  }
+
+  selectedImage = file;
+
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+
+  document.getElementById("imageMessage").textContent =
+    "Image selected: " + file.name;
+});
+
+function formatSize(bytes) {
+  if (bytes < 1024) return bytes + " B";
+  if (bytes < 1024 * 1024)
+    return (bytes / 1024).toFixed(1) + " KB";
+  return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+}
+
+function compressImage() {
+  if (!selectedImage) {
+    document.getElementById("imageMessage").textContent =
+      "Please choose an image first.";
+    return;
+  }
+
+  const button = document.getElementById("compressBtn");
+  button.disabled = true;
+  button.textContent = "Compressing...";
+
+  const img = new Image();
+  const sourceUrl = URL.createObjectURL(selectedImage);
+
+  img.onload = function() {
+    try {
+      const maxDimension = 1920;
+      const scale = Math.min(
+        1,
+        maxDimension / Math.max(img.width, img.height)
+      );
+
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+
+      const ctx = canvas.getContext("2d");
+
+      if (document.getElementById("format").value === "image/jpeg") {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      const outputFormat = document.getElementById("format").value;
+      const imageQuality = Number(quality.value) / 100;
+
+      canvas.toBlob(function(blob) {
+        URL.revokeObjectURL(sourceUrl);
+        button.disabled = false;
+        button.textContent = "Compress Image";
+
+        if (!blob) {
+          document.getElementById("imageMessage").textContent =
+            "Compression failed. Please try another image.";
+          return;
+        }
+
+        if (compressedUrl) URL.revokeObjectURL(compressedUrl);
+
+        compressedUrl = URL.createObjectURL(blob);
+
+        const originalSize = selectedImage.size;
+        const newSize = blob.size;
+        const saved = originalSize - newSize;
+
+        document.getElementById("compressedPreview").src = compressedUrl;
+        document.getElementById("compressedPreview").style.display = "block";
+
+        document.getElementById("originalSize").textContent =
+          formatSize(originalSize);
+
+        document.getElementById("compressedSize").textContent =
+          formatSize(newSize);
+
+        document.getElementById("savedSize").textContent =
+          saved > 0
+            ? formatSize(saved) + " (" +
+              Math.round(saved / originalSize * 100) + "% smaller)"
+            : "No space saved. Try a lower quality.";
+
+        const extension = outputFormat === "image/webp" ? "webp" : "jpg";
+        const download = document.getElementById("downloadImage");
+
+        download.href = compressedUrl;
+        download.download = "smarttools-compressed." + extension;
+
+        document.getElementById("resultBox").style.display = "block";
+        document.getElementById("imageMessage").textContent =
+          "Image compression completed!";
+      }, outputFormat, imageQuality);
+
+    } catch (error) {
+      URL.revokeObjectURL(sourceUrl);
+      button.disabled = false;
+      button.textContent = "Compress Image";
+      document.getElementById("imageMessage").textContent =
+        "Something went wrong. Please try another image.";
+    }
+  };
+
+  img.onerror = function() {
+    URL.revokeObjectURL(sourceUrl);
+    button.disabled = false;
+    button.textContent = "Compress Image";
+    document.getElementById("imageMessage").textContent =
+      "Could not open this image.";
+  };
+
+  img.src = sourceUrl;
+}
 </script>
 
 </body>
-</html>
+  </html>
+  

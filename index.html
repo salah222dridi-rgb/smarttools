@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,280 +5,123 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Free online tools to analyze text, generate passwords, compress images and create QR codes.">
 <title>SmartTools - Free Online Tools</title>
-
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #0b1120;
-  color: #f8fafc;
-}
-
-header {
-  padding: 24px 16px;
-  background: #111c31;
-  text-align: center;
-  border-bottom: 1px solid #263752;
-}
-
-header h1 {
-  color: #42d9ff;
-  margin: 0;
-  font-size: 30px;
-}
-
-header p, .intro p, .muted, small {
-  color: #aab8cc;
-}
-
-main {
-  max-width: 850px;
-  margin: auto;
-  padding: 22px 15px;
-}
-
-.intro {
-  text-align: center;
-  margin: 25px 0;
-}
-
-.intro h2 { font-size: 27px; }
-
-.card {
-  background: #17243a;
-  border: 1px solid #2b3e5b;
-  border-radius: 16px;
-  padding: 20px;
-  margin: 20px 0;
-}
-
-.card h2 { color: #42d9ff; }
-
-textarea, input, select {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #526681;
-  border-radius: 10px;
-  font-size: 16px;
-  background: #f8fafc;
-  color: #111827;
-}
-
-textarea {
-  min-height: 150px;
-  resize: vertical;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-top: 15px;
-}
-
-.stat {
-  background: #223550;
-  padding: 14px;
-  border-radius: 10px;
-  text-align: center;
-}
-
-.stat strong {
-  display: block;
-  color: #42d9ff;
-  font-size: 22px;
-  margin-bottom: 5px;
-}
-
-button, .download {
-  display: inline-block;
-  border: 0;
-  border-radius: 9px;
-  padding: 12px 16px;
-  margin: 6px 3px;
-  background: #42d9ff;
-  color: #081525;
-  font-weight: bold;
-  font-size: 14px;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-button:active { opacity: .7; }
-
-.password {
-  overflow-wrap: anywhere;
-  background: #0b1120;
-  padding: 15px;
-  border-radius: 10px;
-  min-height: 50px;
-  color: #42d9ff;
-  font-size: 18px;
-}
-
-.image-preview {
-  width: 100%;
-  max-height: 300px;
-  object-fit: contain;
-  background: #0b1120;
-  border-radius: 10px;
-  margin-top: 12px;
-  display: none;
-}
-
-.info {
-  background: #223550;
-  padding: 13px;
-  border-radius: 10px;
-  margin-top: 12px;
-  line-height: 1.7;
-}
-
-#qrResult {
-  display: none;
-  background: white;
-  padding: 15px;
-  border-radius: 10px;
-  width: fit-content;
-  max-width: 100%;
-  margin: 20px auto;
-}
-
-#qrResult img, #qrResult canvas {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #aab8cc;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0b1120;color:#f8fafc}
+header{padding:24px 16px;background:#111c31;text-align:center;border-bottom:1px solid #263752}
+header h1{color:#42d9ff;margin:0;font-size:30px}
+header p,.muted,small{color:#aab8cc}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+nav a,footer a{color:#42d9ff;text-decoration:none;padding:7px}
+nav a:hover,footer a:hover{text-decoration:underline}
+main{max-width:850px;margin:auto;padding:22px 15px}
+.intro{text-align:center;margin:25px 0}
+.intro h2{font-size:27px}
+.card{background:#17243a;border:1px solid #2b3e5b;border-radius:16px;padding:20px;margin:20px 0}
+.card h2{color:#42d9ff}
+textarea,input,select{width:100%;padding:14px;border:1px solid #526681;border-radius:10px;font-size:16px;background:#f8fafc;color:#111827}
+textarea{min-height:150px;resize:vertical}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
+.stat{background:#223550;padding:14px;border-radius:10px;text-align:center}
+.stat strong{display:block;color:#42d9ff;font-size:22px;margin-bottom:5px}
+button,.download{display:inline-block;border:0;border-radius:9px;padding:12px 16px;margin:6px 3px;background:#42d9ff;color:#081525;font-weight:bold;font-size:14px;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.password{overflow-wrap:anywhere;background:#0b1120;padding:15px;border-radius:10px;min-height:50px;color:#42d9ff;font-size:18px}
+.image-preview{width:100%;max-height:300px;object-fit:contain;background:#0b1120;border-radius:10px;margin-top:12px;display:none}
+.info{background:#223550;padding:13px;border-radius:10px;margin-top:12px;line-height:1.7}
+#qrResult{display:none;background:white;padding:15px;border-radius:10px;width:fit-content;max-width:100%;margin:20px auto}
+#qrResult img,#qrResult canvas{display:block;max-width:100%;height:auto}
+footer{text-align:center;padding:25px;color:#aab8cc;border-top:1px solid #263752;line-height:2}
+footer a{display:inline-block}
+.page-copy{line-height:1.8;color:#d5deeb}
+.page-copy h2{color:#42d9ff}
+.page-copy h3{color:#e7f7ff}
+.page-copy a{color:#42d9ff}
+@media(max-width:480px){header h1{font-size:27px}.card{padding:16px}.stats{gap:8px}.stat{padding:11px}}
 </style>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
-
 <body>
-
 <header>
   <h1>SmartTools</h1>
   <p>Simple tools. Smarter work.</p>
+  <nav aria-label="Main navigation">
+    <a href="#tools">Tools</a>
+    <a href="#about">About Us</a>
+    <a href="#contact">Contact Us</a>
+    <a href="#privacy">Privacy Policy</a>
+  </nav>
 </header>
 
 <main>
-
-<section class="intro">
+<section class="intro" id="tools">
   <h2>Free Online Tools</h2>
   <p>Useful tools to make your daily work easier.</p>
 </section>
 
-<!-- TEXT ANALYZER -->
 <section class="card">
   <h2>Text Analyzer</h2>
   <p class="muted">Count words, characters and reading time.</p>
-
   <textarea id="text" placeholder="Write or paste your text here..."></textarea>
-
   <div class="stats">
-    <div class="stat">
-      <strong id="words">0</strong>
-      Words
-    </div>
-    <div class="stat">
-      <strong id="chars">0</strong>
-      Characters
-    </div>
-    <div class="stat">
-      <strong id="sentences">0</strong>
-      Sentences
-    </div>
-    <div class="stat">
-      <strong id="reading">0 min</strong>
-      Reading time
-    </div>
+    <div class="stat"><strong id="words">0</strong>Words</div>
+    <div class="stat"><strong id="chars">0</strong>Characters</div>
+    <div class="stat"><strong id="sentences">0</strong>Sentences</div>
+    <div class="stat"><strong id="reading">0 min</strong>Reading time</div>
   </div>
-
   <button onclick="changeCase('upper')">UPPERCASE</button>
   <button onclick="changeCase('lower')">lowercase</button>
   <button onclick="copyText()">Copy Text</button>
   <button onclick="clearText()">Clear</button>
 </section>
 
-<!-- PASSWORD GENERATOR -->
 <section class="card">
   <h2>Password Generator</h2>
   <p class="muted">Generate a random password on your device.</p>
-
   <label for="length">Password length (8–64)</label>
   <input type="number" id="length" value="16" min="8" max="64">
-
-  <div class="password" id="password">
-    Your password will appear here
-  </div>
-
+  <div class="password" id="password">Your password will appear here</div>
   <button onclick="generatePassword()">Generate Password</button>
   <button onclick="copyPassword()">Copy Password</button>
   <p id="message" class="muted"></p>
 </section>
 
-<!-- IMAGE COMPRESSOR -->
 <section class="card">
   <h2>Image Compressor</h2>
-  <p class="muted">
-    Compress your images and reduce their file size directly in your browser.
-  </p>
-
+  <p class="muted">Compress your images and reduce their file size directly in your browser.</p>
   <label for="imageFile">Choose an image</label>
   <input type="file" id="imageFile" accept="image/jpeg,image/png,image/webp">
-
   <img id="originalPreview" class="image-preview" alt="Original image preview">
-
-  <div style="margin-top:15px;">
+  <div style="margin-top:15px">
     <label for="quality">Image quality</label>
     <input type="range" id="quality" min="10" max="100" value="75">
     <p class="muted">Quality: <strong id="qualityValue">75%</strong></p>
   </div>
-
-  <div style="margin-top:15px;">
+  <div style="margin-top:15px">
     <label for="format">Output format</label>
     <select id="format">
       <option value="image/webp">WebP (recommended)</option>
       <option value="image/jpeg">JPEG</option>
     </select>
   </div>
-
   <button id="compressBtn" onclick="compressImage()">Compress Image</button>
   <p id="imageMessage" class="muted"></p>
-
-  <div id="resultBox" style="display:none;">
+  <div id="resultBox" style="display:none">
     <img id="compressedPreview" class="image-preview" alt="Compressed image preview">
-
     <div class="info">
       <div>Original size: <strong id="originalSize"></strong></div>
       <div>Compressed size: <strong id="compressedSize"></strong></div>
       <div>Space saved: <strong id="savedSize"></strong></div>
     </div>
-
-    <a id="downloadImage" class="download" download="smarttools-compressed.webp">
-      Download Compressed Image
-    </a>
+    <a id="downloadImage" class="download" download="smarttools-compressed.webp">Download Compressed Image</a>
   </div>
 </section>
 
-<!-- QR CODE GENERATOR -->
 <section class="card">
   <h2>QR Code Generator</h2>
-  <p class="muted">
-    Create a QR code from any website link or text.
-  </p>
-
+  <p class="muted">Create a QR code from any website link or text.</p>
   <label for="qrText">Enter text or website URL</label>
-  <textarea id="qrText" placeholder="https://example.com" style="min-height:90px;"></textarea>
-
+  <textarea id="qrText" placeholder="https://example.com" style="min-height:90px"></textarea>
   <label for="qrSize">QR Code size</label>
   <select id="qrSize">
     <option value="128">Small (128 × 128)</option>
@@ -287,156 +129,264 @@ footer {
     <option value="300">Large (300 × 300)</option>
     <option value="400">Extra Large (400 × 400)</option>
   </select>
-
   <button onclick="generateQR()">Generate QR Code</button>
   <button onclick="clearQR()">Clear</button>
-
   <p id="qrMessage" class="muted"></p>
-
-  <div id="qrResult">
-    <div id="qrCode"></div>
-  </div>
-
-  <div style="text-align:center;">
-    <a id="qrDownload" class="download" style="display:none;" download="smarttools-qr.png">
-      Download QR Code
-    </a>
+  <div id="qrResult"><div id="qrCode"></div></div>
+  <div style="text-align:center">
+    <a id="qrDownload" class="download" style="display:none" download="smarttools-qr.png">Download QR Code</a>
   </div>
 </section>
 
+<section class="card page-copy" id="about">
+  <h2>About SmartTools</h2>
+  <p>SmartTools provides simple and useful free online tools designed to make everyday digital tasks easier. Our goal is to offer a straightforward experience that works on phones, tablets and computers.</p>
+  <p>You can use SmartTools to analyze text, generate random passwords, compress images and create QR codes. We aim to keep our tools easy to use, accessible and practical.</p>
+  <p>We continue to improve the website and may add more useful tools over time.</p>
+</section>
+
+<section class="card page-copy" id="contact">
+  <h2>Contact Us</h2>
+  <p>Have a question, suggestion or found a problem with one of our tools? We would be happy to hear from you.</p>
+  <p>Email: <a href="mailto:YOUR-EMAIL@example.com">YOUR-EMAIL@example.com</a></p>
+  <p class="muted">Website owner: replace YOUR-EMAIL@example.com with your real contact email before publishing this page.</p>
+</section>
+
+<section class="card page-copy" id="privacy">
+  <h2>Privacy Policy</h2>
+  <p><strong>Last updated: December 10, 2026</strong></p>
+  <p>At SmartTools, we value your privacy. This page explains how information is handled when you use this website.</p>
+  <h3>1. Information you enter</h3>
+  <p>The Text Analyzer, Password Generator and Image Compressor are designed to process your text, passwords and images locally in your browser. SmartTools does not operate an account system, and these tools do not require you to submit this content to us.</p>
+  <h3>2. QR Code Generator</h3>
+  <p>The QR Code Generator uses a third-party JavaScript library loaded from Cloudflare's CDN to create QR codes. Your browser must connect to that service to load the library. Please avoid entering confidential information into QR codes.</p>
+  <h3>3. Cookies and analytics</h3>
+  <p>SmartTools does not currently intentionally set analytics or advertising cookies. If analytics, advertising or other third-party services are added in the future, this policy will be updated to explain their use.</p>
+  <h3>4. Third-party services</h3>
+  <p>This website is hosted using GitHub Pages and loads the QR code library from a third-party CDN. Those providers may process technical information such as your IP address when your browser requests their services. Their own privacy policies apply to those services.</p>
+  <h3>5. Children's privacy</h3>
+  <p>SmartTools is a general-purpose website and is not specifically directed at children. Please contact us if you believe personal information has been submitted to us unintentionally.</p>
+  <h3>6. Changes to this policy</h3>
+  <p>We may update this Privacy Policy when the website or its services change. Any updates will be published on this page with a revised date.</p>
+  <h3>7. Contact</h3>
+  <p>For privacy questions, contact us at <a href="mailto:YOUR-EMAIL@example.com">YOUR-EMAIL@example.com</a>. Replace this placeholder with your real email address before publishing.</p>
+</section>
 </main>
 
 <footer>
-  SmartTools © 2026 - Free Online Tools
+  <div>SmartTools © 2026 - Free Online Tools</div>
+  <div>
+    <a href="#about">About Us</a> |
+    <a href="#contact">Contact Us</a> |
+    <a href="#privacy">Privacy Policy</a>
+  </div>
 </footer>
 
 <script>
 // TEXT ANALYZER
-
 const text = document.getElementById("text");
-
 function updateStats() {
   const value = text.value.trim();
   const words = value ? value.split(/\s+/).length : 0;
-  const sentences = value
-    ? value.split(/[.!?]+/).filter(s => s.trim()).length
-    : 0;
-
+  const sentences = value ? value.split(/[.!?]+/).filter(s => s.trim()).length : 0;
   document.getElementById("words").textContent = words;
   document.getElementById("chars").textContent = text.value.length;
   document.getElementById("sentences").textContent = sentences;
-  document.getElementById("reading").textContent =
-    words === 0 ? "0 min" : Math.max(1, Math.ceil(words / 200)) + " min";
+  document.getElementById("reading").textContent = words === 0 ? "0 min" : Math.max(1, Math.ceil(words / 200)) + " min";
 }
-
 text.addEventListener("input", updateStats);
-
 function changeCase(type) {
-  text.value = type === "upper"
-    ? text.value.toUpperCase()
-    : text.value.toLowerCase();
+  text.value = type === "upper" ? text.value.toUpperCase() : text.value.toLowerCase();
   updateStats();
 }
-
 async function copyText() {
   if (!text.value) return;
-
-  try {
-    await navigator.clipboard.writeText(text.value);
-    alert("Text copied!");
-  } catch (e) {
-    text.select();
-    document.execCommand("copy");
-    alert("Text copied!");
-  }
+  try { await navigator.clipboard.writeText(text.value); alert("Text copied!"); }
+  catch(e) { text.select(); document.execCommand("copy"); alert("Text copied!"); }
 }
-
-function clearText() {
-  text.value = "";
-  updateStats();
-}
+function clearText() { text.value = ""; updateStats(); }
 
 // PASSWORD GENERATOR
-
 function generatePassword() {
   const length = Number(document.getElementById("length").value);
-
   if (!Number.isInteger(length) || length < 8 || length > 64) {
-    document.getElementById("message").textContent =
-      "Choose a length between 8 and 64.";
+    document.getElementById("message").textContent = "Choose a length between 8 and 64.";
     return;
   }
-
-  const chars =
-    "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*";
-
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*";
   const random = new Uint32Array(length);
   crypto.getRandomValues(random);
-
   let result = "";
-
-  for (let i = 0; i < length; i++) {
-    result += chars[random[i] % chars.length];
-  }
-
+  for (let i = 0; i < length; i++) result += chars[random[i] % chars.length];
   document.getElementById("password").textContent = result;
   document.getElementById("message").textContent = "";
 }
-
 async function copyPassword() {
   const password = document.getElementById("password").textContent;
-
   if (password === "Your password will appear here") return;
-
   try {
     await navigator.clipboard.writeText(password);
     document.getElementById("message").textContent = "Password copied!";
-  } catch (e) {
-    document.getElementById("message").textContent =
-      "Please select and copy the password manually.";
+  } catch(e) {
+    document.getElementById("message").textContent = "Please select and copy the password manually.";
   }
 }
 
 // IMAGE COMPRESSOR
-
 const imageFile = document.getElementById("imageFile");
 const quality = document.getElementById("quality");
-
 let selectedImage = null;
 let compressedUrl = null;
-
 quality.addEventListener("input", function() {
-  document.getElementById("qualityValue").textContent =
-    quality.value + "%";
+  document.getElementById("qualityValue").textContent = quality.value + "%";
 });
-
 imageFile.addEventListener("change", function() {
   const file = this.files[0];
-
   selectedImage = null;
-
-  if (compressedUrl) {
-    URL.revokeObjectURL(compressedUrl);
-    compressedUrl = null;
-  }
-
+  if (compressedUrl) { URL.revokeObjectURL(compressedUrl); compressedUrl = null; }
   document.getElementById("resultBox").style.display = "none";
   document.getElementById("imageMessage").textContent = "";
-
   const preview = document.getElementById("originalPreview");
   preview.style.display = "none";
-
   if (!file) return;
-
   if (!file.type.startsWith("image/")) {
-    document.getElementById("imageMessage").textContent =
-      "Please choose a valid image.";
+    document.getElementById("imageMessage").textContent = "Please choose a valid image.";
     return;
   }
-
   if (file.size > 20 * 1024 * 1024) {
-    document.getElementById("imageMessage").textContent =
-      "Image is too large. Please choose an image under 20 MB.";
+    document.getElementById("imageMessage").textContent = "Image is too large. Please choose an image under 20 MB.";
+    this.value = "";
+    return;
+  }
+  selectedImage = file;
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+  document.getElementById("imageMessage").textContent = "Image selected: " + file.name;
+});
+function formatSize(bytes) {
+  if (bytes < 1024) return bytes + " B";
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+  return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+}
+function compressImage() {
+  if (!selectedImage) {
+    document.getElementById("imageMessage").textContent = "Please choose an image first.";
+    return;
+  }
+  const button = document.getElementById("compressBtn");
+  button.disabled = true;
+  button.textContent = "Compressing...";
+  const img = new Image();
+  const sourceUrl = URL.createObjectURL(selectedImage);
+  img.onload = function() {
+    try {
+      const maxDimension = 1920;
+      const scale = Math.min(1, maxDimension / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      const ctx = canvas.getContext("2d");
+      const outputFormat = document.getElementById("format").value;
+      if (outputFormat === "image/jpeg") {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const imageQuality = Number(quality.value) / 100;
+      canvas.toBlob(function(blob) {
+        URL.revokeObjectURL(sourceUrl);
+        button.disabled = false;
+        button.textContent = "Compress Image";
+        if (!blob) {
+          document.getElementById("imageMessage").textContent = "Compression failed. Please try another image.";
+          return;
+        }
+        if (compressedUrl) URL.revokeObjectURL(compressedUrl);
+        compressedUrl = URL.createObjectURL(blob);
+        const originalSize = selectedImage.size;
+        const newSize = blob.size;
+        const saved = originalSize - newSize;
+        document.getElementById("compressedPreview").src = compressedUrl;
+        document.getElementById("compressedPreview").style.display = "block";
+        document.getElementById("originalSize").textContent = formatSize(originalSize);
+        document.getElementById("compressedSize").textContent = formatSize(newSize);
+        document.getElementById("savedSize").textContent = saved > 0
+          ? formatSize(saved) + " (" + Math.round(saved / originalSize * 100) + "% smaller)"
+          : "No space saved. Try a lower quality.";
+        const extension = outputFormat === "image/webp" ? "webp" : "jpg";
+        const download = document.getElementById("downloadImage");
+        download.href = compressedUrl;
+        download.download = "smarttools-compressed." + extension;
+        document.getElementById("resultBox").style.display = "block";
+        document.getElementById("imageMessage").textContent = "Image compression completed!";
+      }, outputFormat, imageQuality);
+    } catch(error) {
+      URL.revokeObjectURL(sourceUrl);
+      button.disabled = false;
+      button.textContent = "Compress Image";
+      document.getElementById("imageMessage").textContent = "Something went wrong. Please try another image.";
+    }
+  };
+  img.onerror = function() {
+    URL.revokeObjectURL(sourceUrl);
+    button.disabled = false;
+    button.textContent = "Compress Image";
+    document.getElementById("imageMessage").textContent = "Could not open this image.";
+  };
+  img.src = sourceUrl;
+}
+
+// QR CODE GENERATOR
+function generateQR() {
+  const value = document.getElementById("qrText").value.trim();
+  const size = Number(document.getElementById("qrSize").value);
+  const message = document.getElementById("qrMessage");
+  const result = document.getElementById("qrResult");
+  const download = document.getElementById("qrDownload");
+  const qrBox = document.getElementById("qrCode");
+  if (!value) {
+    message.textContent = "Please enter a link or text first.";
+    result.style.display = "none";
+    download.style.display = "none";
+    return;
+  }
+  if (typeof QRCode === "undefined") {
+    message.textContent = "QR library could not load. Please check your internet connection and reload the page.";
+    return;
+  }
+  qrBox.innerHTML = "";
+  download.style.display = "none";
+  result.style.display = "block";
+  new QRCode(qrBox, {
+    text: value, width: size, height: size,
+    colorDark: "#000000", colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H
+  });
+  message.textContent = "Your QR Code is ready!";
+  setTimeout(function() {
+    const canvas = qrBox.querySelector("canvas");
+    const img = qrBox.querySelector("img");
+    let imageData = null;
+    if (canvas) imageData = canvas.toDataURL("image/png");
+    else if (img && img.src) imageData = img.src;
+    if (imageData) {
+      download.href = imageData;
+      download.style.display = "inline-block";
+    } else {
+      message.textContent = "Could not prepare the download. Please try again.";
+    }
+  }, 300);
+}
+function clearQR() {
+  document.getElementById("qrText").value = "";
+  document.getElementById("qrCode").innerHTML = "";
+  document.getElementById("qrResult").style.display = "none";
+  document.getElementById("qrDownload").style.display = "none";
+  document.getElementById("qrMessage").textContent = "";
+}
+</script>
+</body>
+    </html>   "Image is too large. Please choose an image under 20 MB.";
     this.value = "";
     return;
   }

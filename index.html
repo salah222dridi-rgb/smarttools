@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free online tools for counting words, analyzing text and generating secure passwords.">
+<title>SmartTools - Free Online Tools</title>
+
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1120;
+  color: #f8fafc;
+}
+header {
+  padding: 24px 16px;
+  background: #111c31;
+  text-align: center;
+  border-bottom: 1px solid #263752;
+}
+header h1 {
+  color: #42d9ff;
+  margin: 0;
+  font-size: 30px;
+}
+header p { color: #aab8cc; }
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 22px 15px;
+}
+.intro { text-align: center; margin: 25px 0; }
+.intro h2 { font-size: 27px; }
+.intro p { color: #aab8cc; }
+.card {
+  background: #17243a;
+  border: 1px solid #2b3e5b;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 20px 0;
+}
+.card h2 { color: #42d9ff; }
+textarea, input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #526681;
+  border-radius: 10px;
+  font-size: 16px;
+  background: #f8fafc;
+  color: #111827;
+}
+textarea { min-height: 150px; resize: vertical; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 15px;
+}
+.stat {
+  background: #223550;
+  padding: 14px;
+  border-radius: 10px;
+  text-align: center;
+}
+.stat strong {
+  display: block;
+  color: #42d9ff;
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 16px;
+  margin: 6px 3px;
+  background: #42d9ff;
+  color: #081525;
+  font-weight: bold;
+  font-size: 14px;
+}
+button:active { opacity: .7; }
+.password {
+  overflow-wrap: anywhere;
+  background: #0b1120;
+  padding: 15px;
+  border-radius: 10px;
+  min-height: 50px;
+  color: #42d9ff;
+  font-size: 18px;
+}
+small, .muted { color: #aab8cc; }
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #aab8cc;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>SmartTools</h1>
+  <p>Simple tools. Smarter work.</p>
+</header>
+
+<main>
+
+<section class="intro">
+  <h2>Free Online Tools</h2>
+  <p>Useful tools to make your daily work easier.</p>
+</section>
+
+<section class="card">
+  <h2>Text Analyzer</h2>
+  <p class="muted">Count words, characters and reading time.</p>
+
+  <textarea id="text" placeholder="Write or paste your text here..."></textarea>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="words">0</strong>
+      Words
+    </div>
+    <div class="stat">
+      <strong id="chars">0</strong>
+      Characters
+    </div>
+    <div class="stat">
+      <strong id="sentences">0</strong>
+      Sentences
+    </div>
+    <div class="stat">
+      <strong id="reading">0 min</strong>
+      Reading time
+    </div>
+  </div>
+
+  <button onclick="changeCase('upper')">UPPERCASE</button>
+  <button onclick="changeCase('lower')">lowercase</button>
+  <button onclick="copyText()">Copy Text</button>
+  <button onclick="clearText()">Clear</button>
+</section>
+
+<section class="card">
+  <h2>Password Generator</h2>
+  <p class="muted">Generate a random password on your device.</p>
+
+  <label for="length">Password length (8–64)</label>
+  <input type="number" id="length" value="16" min="8" max="64">
+
+  <div class="password" id="password">
+    Your password will appear here
+  </div>
+
+  <button onclick="generatePassword()">Generate Password</button>
+  <button onclick="copyPassword()">Copy Password</button>
+  <p id="message" class="muted"></p>
+</section>
+
+</main>
+
+<footer>
+  SmartTools © 2026 - Free Online Tools
+</footer>
+
+<script>
+const text = document.getElementById("text");
+
+function updateStats() {
+  const value = text.value.trim();
+  const words = value ? value.split(/\s+/).length : 0;
+  const sentences = value
+    ? value.split(/[.!?]+/).filter(s => s.trim()).length
+    : 0;
+
+  document.getElementById("words").textContent = words;
+  document.getElementById("chars").textContent = text.value.length;
+  document.getElementById("sentences").textContent = sentences;
+  document.getElementById("reading").textContent =
+    words === 0 ? "0 min" : Math.max(1, Math.ceil(words / 200)) + " min";
+}
+
+text.addEventListener("input", updateStats);
+
+function changeCase(type) {
+  text.value = type === "upper"
+    ? text.value.toUpperCase()
+    : text.value.toLowerCase();
+  updateStats();
+}
+
+async function copyText() {
+  if (!text.value) return;
+  try {
+    await navigator.clipboard.writeText(text.value);
+    alert("Text copied!");
+  } catch (e) {
+    text.select();
+    document.execCommand("copy");
+    alert("Text copied!");
+  }
+}
+
+function clearText() {
+  text.value = "";
+  updateStats();
+}
+
+function generatePassword() {
+  const length = Number(document.getElementById("length").value);
+
+  if (!Number.isInteger(length) || length < 8 || length > 64) {
+    document.getElementById("message").textContent =
+      "Choose a length between 8 and 64.";
+    return;
+  }
+
+  const chars =
+    "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*";
+
+  const random = new Uint32Array(length);
+  crypto.getRandomValues(random);
+
+  let result = "";
+  for (let i = 0; i < length; i++) {
+    result += chars[random[i] % chars.length];
+  }
+
+  document.getElementById("password").textContent = result;
+  document.getElementById("message").textContent = "";
+}
+
+async function copyPassword() {
+  const password = document.getElementById("password").textContent;
+
+  if (password === "Your password will appear here") return;
+
+  try {
+    await navigator.clipboard.writeText(password);
+    document.getElementById("message").textContent = "Password copied!";
+  } catch (e) {
+    document.getElementById("message").textContent =
+      "Please select and copy the password manually.";
+  }
+}
+</script>
+
+</body>
+</html>

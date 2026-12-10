@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Free online tools to analyze text, generate secure passwords and compress images.">
+<meta name="description" content="Free online tools to analyze text, generate passwords, compress images and create QR codes.">
 <title>SmartTools - Free Online Tools</title>
 
 <style>
@@ -137,12 +137,30 @@ button:active { opacity: .7; }
   line-height: 1.7;
 }
 
+#qrResult {
+  display: none;
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 20px auto;
+}
+
+#qrResult img, #qrResult canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
 footer {
   text-align: center;
   padding: 25px;
   color: #aab8cc;
 }
 </style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 
 <body>
@@ -234,10 +252,7 @@ footer {
     </select>
   </div>
 
-  <button id="compressBtn" onclick="compressImage()">
-    Compress Image
-  </button>
-
+  <button id="compressBtn" onclick="compressImage()">Compress Image</button>
   <p id="imageMessage" class="muted"></p>
 
   <div id="resultBox" style="display:none;">
@@ -251,6 +266,40 @@ footer {
 
     <a id="downloadImage" class="download" download="smarttools-compressed.webp">
       Download Compressed Image
+    </a>
+  </div>
+</section>
+
+<!-- QR CODE GENERATOR -->
+<section class="card">
+  <h2>QR Code Generator</h2>
+  <p class="muted">
+    Create a QR code from any website link or text.
+  </p>
+
+  <label for="qrText">Enter text or website URL</label>
+  <textarea id="qrText" placeholder="https://example.com" style="min-height:90px;"></textarea>
+
+  <label for="qrSize">QR Code size</label>
+  <select id="qrSize">
+    <option value="128">Small (128 × 128)</option>
+    <option value="200" selected>Medium (200 × 200)</option>
+    <option value="300">Large (300 × 300)</option>
+    <option value="400">Extra Large (400 × 400)</option>
+  </select>
+
+  <button onclick="generateQR()">Generate QR Code</button>
+  <button onclick="clearQR()">Clear</button>
+
+  <p id="qrMessage" class="muted"></p>
+
+  <div id="qrResult">
+    <div id="qrCode"></div>
+  </div>
+
+  <div style="text-align:center;">
+    <a id="qrDownload" class="download" style="display:none;" download="smarttools-qr.png">
+      Download QR Code
     </a>
   </div>
 </section>
@@ -393,7 +442,6 @@ imageFile.addEventListener("change", function() {
   }
 
   selectedImage = file;
-
   preview.src = URL.createObjectURL(file);
   preview.style.display = "block";
 
@@ -510,8 +558,75 @@ function compressImage() {
 
   img.src = sourceUrl;
 }
+
+// QR CODE GENERATOR
+
+function generateQR() {
+  const value = document.getElementById("qrText").value.trim();
+  const size = Number(document.getElementById("qrSize").value);
+  const message = document.getElementById("qrMessage");
+  const result = document.getElementById("qrResult");
+  const download = document.getElementById("qrDownload");
+  const qrBox = document.getElementById("qrCode");
+
+  if (!value) {
+    message.textContent = "Please enter a link or text first.";
+    result.style.display = "none";
+    download.style.display = "none";
+    return;
+  }
+
+  if (typeof QRCode === "undefined") {
+    message.textContent =
+      "QR library could not load. Please check your internet connection and reload the page.";
+    return;
+  }
+
+  qrBox.innerHTML = "";
+  download.style.display = "none";
+  result.style.display = "block";
+
+  new QRCode(qrBox, {
+    text: value,
+    width: size,
+    height: size,
+    colorDark: "#000000",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  message.textContent = "Your QR Code is ready!";
+
+  setTimeout(function() {
+    const canvas = qrBox.querySelector("canvas");
+    const img = qrBox.querySelector("img");
+
+    let imageData = null;
+
+    if (canvas) {
+      imageData = canvas.toDataURL("image/png");
+    } else if (img && img.src) {
+      imageData = img.src;
+    }
+
+    if (imageData) {
+      download.href = imageData;
+      download.style.display = "inline-block";
+    } else {
+      message.textContent = "Could not prepare the download. Please try again.";
+    }
+  }, 300);
+}
+
+function clearQR() {
+  document.getElementById("qrText").value = "";
+  document.getElementById("qrCode").innerHTML = "";
+  document.getElementById("qrResult").style.display = "none";
+  document.getElementById("qrDownload").style.display = "none";
+  document.getElementById("qrMessage").textContent = "";
+}
 </script>
 
 </body>
   </html>
-  
+        
